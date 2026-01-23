@@ -1,0 +1,155 @@
+:root{
+  --bg:#05000a;
+  --card:#0b0216;
+  --p1:#a855f7;
+  --p2:#7c3aed;
+  --txt:#f5f3ff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  overflow-x:hidden;
+}
+
+/* ===== 背景演出 ===== */
+body::before{
+  content:"";
+  position:fixed;
+  inset:-40%;
+  background:
+    radial-gradient(circle at 20% 30%, #a855f730, transparent 35%),
+    radial-gradient(circle at 80% 70%, #7c3aed30, transparent 35%);
+  animation:bgMove 20s linear infinite;
+  z-index:-1;
+}
+
+@keyframes bgMove{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* ===== ヘッダー ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 40px;
+}
+
+.logo{
+  font-size:1.6rem;
+  font-weight:700;
+  background:linear-gradient(90deg,var(--p1),var(--p2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+nav a{
+  margin-left:24px;
+  color:#ddd;
+  text-decoration:none;
+  position:relative;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-4px;
+  width:0;height:2px;
+  background:var(--p1);
+  transition:.3s;
+}
+
+nav a:hover::after{width:100%}
+
+/* ===== ヒーロー ===== */
+.hero{
+  text-align:center;
+  padding:120px 20px 80px;
+  animation:fadeUp 1s ease forwards;
+}
+
+.hero h1{
+  font-size:2.8rem;
+  line-height:1.4;
+  margin-bottom:40px;
+}
+
+.hero span{
+  background:linear-gradient(90deg,var(--p1),var(--p2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* ===== CTA ===== */
+.cta{
+  display:inline-block;
+  padding:18px 48px;
+  font-size:1.2rem;
+  font-weight:700;
+  color:white;
+  text-decoration:none;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--p1),var(--p2));
+  box-shadow:0 0 50px #a855f7aa;
+  transition:.35s;
+}
+
+.cta:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 0 80px #7c3aeddd;
+}
+
+/* ===== 特徴 ===== */
+.features{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:32px;
+  padding:80px 40px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.feature{
+  background:linear-gradient(180deg,#140326,#070012);
+  padding:28px;
+  border-radius:22px;
+  box-shadow:0 0 35px #7c3aed66;
+  animation:float 6s ease-in-out infinite;
+}
+
+.feature h2{
+  margin-top:0;
+  margin-bottom:12px;
+  background:linear-gradient(90deg,var(--p1),var(--p2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.feature p{
+  opacity:.9;
+  line-height:1.7;
+}
+
+@keyframes float{
+  50%{transform:translateY(-10px)}
+}
+
+/* ===== フッター ===== */
+footer{
+  text-align:center;
+  padding:40px;
+  opacity:.6;
+  font-size:.9rem;
+}
+
+/* ===== アニメ ===== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:none}
+}
